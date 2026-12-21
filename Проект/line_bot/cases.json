@@ -1,0 +1,8 @@
+[
+  {"name": "wave", "shape": "wave", "width": 0.040, "offset": 0.000, "gap": null},
+  {"name": "gap", "shape": "straight", "width": 0.040, "offset": 0.000, "gap": [1.20, 1.60]},
+  {"name": "straight", "shape": "straight", "width": 0.035, "offset": 0.065, "gap": null},
+  {"name": "narrow", "shape": "straight", "width": 0.025, "offset": -0.065, "gap": null},
+  {"name": "bend", "shape": "bend", "width": 0.045, "offset": -0.040, "gap": null},
+  {"name": "wide", "shape": "wave", "width": 0.055, "offset": 0.050, "gap": null}
+]
