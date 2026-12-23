@@ -1,0 +1,136 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-23-19-29-15-636065-d90e6ed0ff3b-1384
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [1397]
+[INFO] [robot_state_publisher-2]: process started with pid [1398]
+[INFO] [parameter_bridge-3]: process started with pid [1400]
+[INFO] [create-4]: process started with pid [1401]
+[INFO] [line_follower.py-5]: process started with pid [1402]
+[create-4] [INFO] [1798054155.804751263] [ros_gz_sim]: Requesting list of world names.
+[robot_state_publisher-2] [WARN] [1798054155.805073013] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1798054155.805113721] [robot_state_publisher]: Robot initialized
+[parameter_bridge-3] [INFO] [1798054155.814032221] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1798054155.814446305] [gz_bridge]: Creating GZ->ROS Bridge: [/camera (gz.msgs.Image) -> /camera (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1798054155.815300513] [gz_bridge]: Creating GZ->ROS Bridge: [/truth (gz.msgs.Odometry) -> /truth (nav_msgs/msg/Odometry)] (Lazy 0)
+[line_follower.py-5] [INFO] [1798054155.955227597] [line_follower]: Узел следования по линии запущен, ожидаю контроллер и камеру
+[create-4] [INFO] [1798054156.192254847] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1798054156.205775930] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-4]: process has finished cleanly [pid 1401]
+[INFO] [spawner-6]: process started with pid [1479]
+[spawner-6] [INFO] [1798054156.489479263] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[gazebo-1] [INFO] [1798054157.929536666] [gz_ros_control]: Loading controller_manager
+[gazebo-1] [INFO] [1798054157.938642708] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-1] [WARN] [1798054157.938659333] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-1] [INFO] [1798054157.941510791] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-1] [WARN] [1798054157.941531875] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-1] [INFO] [1798054158.118694333] [controller_manager]: Received robot description from topic.
+[gazebo-1] [INFO] [1798054158.118732792] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gazebo-1] [INFO] [1798054158.122103625] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1798054158.122141833] [gz_ros_control]: Loading joint: left_wheel_joint
+[gazebo-1] [INFO] [1798054158.122146500] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798054158.122150583] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798054158.122153667] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798054158.122157750] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798054158.122159833] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798054158.122168958] [gz_ros_control]: Loading joint: right_wheel_joint
+[gazebo-1] [INFO] [1798054158.122171542] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798054158.122173500] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798054158.122175583] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798054158.122177583] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798054158.122179292] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798054158.122284292] [controller_manager]: Initialize hardware 'GazeboSimSystem' 
+[gazebo-1] [WARN] [1798054158.122293750] [controller_manager.hardware_component.system.GazeboSimSystem]: Executor is not available during hardware component initialization for 'GazeboSimSystem'. Skipping node creation!
+[gazebo-1] [INFO] [1798054158.122336375] [controller_manager]: Successful initialization of hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1798054158.122400792] [controller_manager]: Activating component 'GazeboSimSystem'.
+[gazebo-1] [INFO] [1798054158.122408167] [resource_manager]: 'configure' hardware 'GazeboSimSystem' 
+[gazebo-1] [INFO] [1798054158.122411833] [gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1798054158.122414417] [resource_manager]: Successful 'configure' of hardware 'GazeboSimSystem'
+[gazebo-1] [INFO] [1798054158.122418667] [resource_manager]: 'activate' hardware 'GazeboSimSystem' 
+[gazebo-1] [INFO] [1798054158.122428542] [resource_manager]: Successful 'activate' of hardware 'GazeboSimSystem'
+[gazebo-1] [WARN] [1798054158.122479792] [controller_manager]: Component 'GazeboSimSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [INFO] [1798054158.122483500] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gazebo-1] [INFO] [1798054158.251165625] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-1] [INFO] [1798054158.251206167] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1798054158.255469250] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /work/ros2_ws/install/line_follower_control/share/line_follower_control/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-6] [INFO] [1798054158.262246958] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-1] [INFO] [1798054158.263204708] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1798054158.263356417] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gazebo-1] [INFO] [1798054158.270892583] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-1] [WARN] [1798054159.974272126] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.002 s).
+[gazebo-1] [INFO] [1798054160.139716084] [controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1798054160.150445876] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[INFO] [spawner-6]: process has finished cleanly [pid 1479]
+[INFO] [spawner-7]: process started with pid [1572]
+[spawner-7] [INFO] [1798054160.420333543] [spawner_diff_drive_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-7] [INFO] [1798054160.673540376] [spawner_diff_drive_controller]: Setting controller param "params_file" to "['/work/ros2_ws/install/line_follower_control/share/line_follower_control/config/controllers.yaml']" for diff_drive_controller
+[spawner-7] [INFO] [1798054160.675445168] [spawner_diff_drive_controller]: Setting controller param "type" to "diff_drive_controller/DiffDriveController" for diff_drive_controller
+[gazebo-1] [INFO] [1798054160.677190334] [controller_manager]: Loading controller : 'diff_drive_controller' of type 'diff_drive_controller/DiffDriveController'
+[gazebo-1] [INFO] [1798054160.677234334] [controller_manager]: Loading controller 'diff_drive_controller'
+[gazebo-1] [INFO] [1798054160.679861376] [controller_manager]: Controller 'diff_drive_controller' node arguments: --ros-args --params-file /work/ros2_ws/install/line_follower_control/share/line_follower_control/config/controllers.yaml -p use_sim_time:=true --params-file /work/ros2_ws/install/line_follower_control/share/line_follower_control/config/controllers.yaml --param use_sim_time:=true 
+[spawner-7] [INFO] [1798054160.690439168] [spawner_diff_drive_controller]: Loaded diff_drive_controller
+[gazebo-1] [INFO] [1798054160.691113959] [controller_manager]: Configuring controller: 'diff_drive_controller'
+[gazebo-1] [INFO] [1798054160.700225501] [controller_manager]: Activating controllers: [ diff_drive_controller ]
+[gazebo-1] [INFO] [1798054160.709798334] [controller_manager]: Successfully switched controllers!
+[spawner-7] [INFO] [1798054160.720308501] [spawner_diff_drive_controller]: Configured and activated diff_drive_controller
+[INFO] [spawner-7]: process has finished cleanly [pid 1572]
+[line_follower.py-5] [INFO] [1798054160.972416418] [line_follower]:  0.84 с  [........................#########.......]  0.21 м/с  -1.06 рад/с  drive
+[line_follower.py-5] [INFO] [1798054161.412585710] [line_follower]:  1.28 с  [...............#########................]  0.27 м/с  +0.12 рад/с  drive
+[line_follower.py-5] [INFO] [1798054161.812749668] [line_follower]:  1.68 с  [..............#########.................]  0.26 м/с  +0.32 рад/с  drive
+[line_follower.py-5] [INFO] [1798054162.252755877] [line_follower]:  2.12 с  [...............#########................]  0.27 м/с  +0.16 рад/с  drive
+[line_follower.py-5] [INFO] [1798054162.692940127] [line_follower]:  2.56 с  [..............#########.................]  0.26 м/с  +0.24 рад/с  drive
+[line_follower.py-5] [INFO] [1798054163.132974877] [line_follower]:  3.00 с  [..............#########.................]  0.26 м/с  +0.23 рад/с  drive
+[line_follower.py-5] [INFO] [1798054163.573135211] [line_follower]:  3.44 с  [...............#########................]  0.27 м/с  +0.10 рад/с  drive
+[line_follower.py-5] [INFO] [1798054164.013424044] [line_follower]:  3.88 с  [................#########...............]  0.27 м/с  -0.13 рад/с  drive
+[line_follower.py-5] [INFO] [1798054164.412702378] [line_follower]:  4.28 с  [.................#########..............]  0.26 м/с  -0.27 рад/с  drive
+[line_follower.py-5] [INFO] [1798054164.853211461] [line_follower]:  4.72 с  [.................#########..............]  0.26 м/с  -0.27 рад/с  drive
+[line_follower.py-5] [INFO] [1798054165.253102503] [line_follower]:  5.12 с  [.................#########..............]  0.27 м/с  -0.20 рад/с  drive
+[line_follower.py-5] [INFO] [1798054165.693218795] [line_follower]:  5.56 с  [................#########...............]  0.27 м/с  -0.16 рад/с  drive
+[line_follower.py-5] [INFO] [1798054166.132717504] [line_follower]:  6.00 с  [................#########...............]  0.27 м/с  -0.12 рад/с  drive
+[line_follower.py-5] [INFO] [1798054166.533070046] [line_follower]:  6.40 с  [................#########...............]  0.27 м/с  -0.09 рад/с  drive
+[line_follower.py-5] [INFO] [1798054166.972872004] [line_follower]:  6.84 с  [................#########...............]  0.28 м/с  -0.02 рад/с  drive
+[line_follower.py-5] [INFO] [1798054167.373213546] [line_follower]:  7.24 с  [...............#########................]  0.28 м/с  +0.02 рад/с  drive
+[line_follower.py-5] [INFO] [1798054167.812845005] [line_follower]:  7.68 с  [...............#########................]  0.27 м/с  +0.08 рад/с  drive
+[line_follower.py-5] [INFO] [1798054168.213078671] [line_follower]:  8.08 с  [...............#########................]  0.27 м/с  +0.12 рад/с  drive
+[line_follower.py-5] [INFO] [1798054168.612389755] [line_follower]:  8.48 с  [...............#########................]  0.27 м/с  +0.15 рад/с  drive
+[line_follower.py-5] [INFO] [1798054169.012711005] [line_follower]:  8.88 с  [...............#########................]  0.27 м/с  +0.17 рад/с  drive
+[line_follower.py-5] [INFO] [1798054169.452771964] [line_follower]:  9.32 с  [..............#########.................]  0.26 м/с  +0.25 рад/с  drive
+[line_follower.py-5] [INFO] [1798054169.852895172] [line_follower]:  9.72 с  [..............#########.................]  0.26 м/с  +0.28 рад/с  drive
+[line_follower.py-5] [INFO] [1798054170.292884589] [line_follower]: 10.16 с  [...............#########................]  0.27 м/с  +0.18 рад/с  drive
+[line_follower.py-5] [INFO] [1798054170.692664339] [line_follower]: 10.56 с  [................########................]  0.28 м/с  +0.00 рад/с  drive
+[line_follower.py-5] [INFO] [1798054171.092738131] [line_follower]: 10.96 с  [................#########...............]  0.27 м/с  -0.18 рад/с  drive
+[line_follower.py-5] [INFO] [1798054171.532926090] [line_follower]: 11.40 с  [.................#########..............]  0.26 м/с  -0.28 рад/с  drive
+[line_follower.py-5] [INFO] [1798054171.933033298] [line_follower]: 11.80 с  [................#########...............]  0.27 м/с  -0.14 рад/с  drive
+[line_follower.py-5] [INFO] [1798054172.372426507] [line_follower]: 12.24 с  [................#########...............]  0.28 м/с  -0.02 рад/с  drive
+[line_follower.py-5] [INFO] [1798054172.652956049] [line_follower]: 12.52 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054172.692792632] [line_follower]: 12.56 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054172.732869715] [line_follower]: 12.60 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054172.772628049] [line_follower]: 12.64 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054172.812747965] [line_follower]: 12.68 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054172.852973465] [line_follower]: 12.72 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054172.892719215] [line_follower]: 12.76 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054172.932797257] [line_follower]: 12.80 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054172.972729340] [line_follower]: 12.84 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054173.012696590] [line_follower]: 12.88 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054173.052965965] [line_follower]: 12.92 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054173.092827590] [line_follower]: 12.96 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054173.132820840] [line_follower]: 13.00 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054173.172626840] [line_follower]: 13.04 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054173.212579632] [line_follower]: 13.08 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054173.252593299] [line_follower]: 13.12 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[line_follower.py-5] [INFO] [1798054173.292680174] [line_follower]: 13.16 с  [########################################]  0.00 м/с  +0.00 рад/с  finish
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [line_follower.py-5]: sending signal 'SIGINT' to process[line_follower.py-5]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[robot_state_publisher-2] [INFO] [1798054173.316577174] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1798054173.316577215] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1798054173.318312049] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1798054173.318713215] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[gazebo-1] [INFO] [1798054173.348124674] [controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1798054173.348175757] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[gazebo-1] [INFO] [1798054173.349000049] [controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1798054173.349013966] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 1398]
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 1400]
+[INFO] [line_follower.py-5]: process has finished cleanly [pid 1402]
+[ERROR] [gazebo-1]: process has died [pid 1397, exit code -2, cmd 'ruby /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz sim  -r -v 1 -s --headless-rendering /work/results/wide.sdf --force-version 8'].

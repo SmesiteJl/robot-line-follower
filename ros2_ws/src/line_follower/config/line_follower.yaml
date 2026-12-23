@@ -1,0 +1,16 @@
+line_follower:
+  ros__parameters:
+    camera_topic: /camera
+    cmd_topic: /diff_drive_controller/cmd_vel
+    state_topic: /line_follower/state
+    green_threshold: 110
+    finish_width: 128
+    finish_rows: 40
+    lost_min_pixels: 24
+    roi_top: 36
+    roi_bottom: 44
+    pixel_size: 0.0015
+    lookahead: 0.13
+    max_speed: 0.28
+    turn_slowdown: 0.07
+    start_delay: 0.25

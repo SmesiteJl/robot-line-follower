@@ -1,5 +1,0 @@
-[INFO] [1797879020.586195126] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera (gz.msgs.Image) -> /camera (sensor_msgs/msg/Image)] (Lazy 0)
-[INFO] [1797879020.587524418] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/truth (gz.msgs.Odometry) -> /truth (nav_msgs/msg/Odometry)] (Lazy 0)
-[INFO] [1797879020.588254001] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
-[INFO] [1797879022.776539127] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
-[INFO] [1797879033.060331424] [rclcpp]: signal_handler(SIGINT/SIGTERM)
