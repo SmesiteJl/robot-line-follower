@@ -1,16 +1,8 @@
 #!/usr/bin/env python3
 import argparse
-import sys
 from pathlib import Path
 
-# Keep the entry-point path even with colcon --symlink-install.
-scripts = Path(__file__).parent
-if not (scripts / 'track.py').is_file():
-    from ament_index_python.packages import get_package_share_directory
-
-    scripts = Path(get_package_share_directory('line_follower_sim')) / 'scripts'
-sys.path.insert(0, str(scripts))
-from track import world  # noqa: E402
+from track import world
 
 
 def main():

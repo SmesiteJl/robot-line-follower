@@ -4,7 +4,7 @@
   <name>line_follower_control</name>
   <version>1.0.0</version>
   <description>Конфигурация и запуск контроллеров ros2_control для робота по линии</description>
-  <maintainer email="nikita@example.com">Nikita Moskalev</maintainer>
+  <maintainer email="113058622+SmesiteJl@users.noreply.github.com">Nikita Moskalev</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

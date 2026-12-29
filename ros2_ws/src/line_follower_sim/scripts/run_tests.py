@@ -6,7 +6,6 @@ import math
 import os
 import signal
 import subprocess
-import sys
 import time
 from pathlib import Path
 
@@ -19,10 +18,9 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image
 from std_msgs.msg import String
 
-SHARE = Path(get_package_share_directory('line_follower_sim'))
-sys.path.insert(0, str(SHARE / 'scripts'))
-from track import centerline, world  # noqa: E402
+from track import centerline, world
 
+SHARE = Path(get_package_share_directory('line_follower_sim'))
 RESULTS = Path(os.environ.get('RESULTS_DIR', 'test-results')).resolve()
 
 
@@ -98,7 +96,6 @@ def save(case, node):
     duration = node.stop_time - start
     poses[:, 0] -= start
     commands[:, 0] -= start
-    # With no driving interval, measure alignment at the settled stationary pose.
     moving = errors[-1:] if duration == 0 else errors[poses[:, 0] <= duration]
     if not moving.size:
         raise RuntimeError('Не поступила одометрия за время движения')

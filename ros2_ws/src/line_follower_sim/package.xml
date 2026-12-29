@@ -4,7 +4,7 @@
   <name>line_follower_sim</name>
   <version>1.0.0</version>
   <description>Мир, трассы и launch-файл симуляции робота по линии в Gazebo Harmonic</description>
-  <maintainer email="nikita@example.com">Nikita Moskalev</maintainer>
+  <maintainer email="113058622+SmesiteJl@users.noreply.github.com">Nikita Moskalev</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

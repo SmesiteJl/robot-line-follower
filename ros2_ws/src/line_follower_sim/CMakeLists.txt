@@ -8,7 +8,7 @@ install(DIRECTORY launch worlds config
 )
 
 install(FILES scripts/track.py
-  DESTINATION share/${PROJECT_NAME}/scripts
+  DESTINATION lib/${PROJECT_NAME}
 )
 
 install(PROGRAMS scripts/make_track.py scripts/run_tests.py

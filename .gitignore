@@ -1,6 +1,8 @@
 ros2_ws/build/
 ros2_ws/install/
 ros2_ws/log/
-/test-results/
+test-results/
+results/
+.DS_Store
 __pycache__/
 *.pyc

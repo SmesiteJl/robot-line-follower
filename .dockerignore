@@ -1,7 +1,5 @@
-.git
-ros2_ws/build
-ros2_ws/install
-ros2_ws/log
-test-results
-__pycache__
-*.pyc
+*
+!ros2_ws/src/
+**/__pycache__/
+**/*.pyc
+**/.DS_Store
