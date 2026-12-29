@@ -14,7 +14,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no
 
 ENV LIBGL_ALWAYS_SOFTWARE=1 PYTHONDONTWRITEBYTECODE=1
 
-COPY ros2_ws /opt/line_follower_ws
+COPY ros2_ws/src /opt/line_follower_ws/src
 WORKDIR /opt/line_follower_ws
 RUN bash -lc 'source /opt/ros/jazzy/setup.bash && colcon build --event-handlers console_direct+'
 

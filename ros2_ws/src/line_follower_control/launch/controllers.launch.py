@@ -36,12 +36,25 @@ def generate_launch_description():
         output='screen',
     )
 
+    def after_broadcaster(event, context):
+        if context.is_shutdown:
+            return []
+        if event.returncode != 0:
+            raise RuntimeError(f'joint_state_broadcaster: код {event.returncode}')
+        return [diff_drive_controller]
+
+    def after_drive(event, context):
+        if event.returncode != 0 and not context.is_shutdown:
+            raise RuntimeError(f'diff_drive_controller: код {event.returncode}')
+
     return LaunchDescription([
+        RegisterEventHandler(OnProcessExit(
+            target_action=joint_state_broadcaster,
+            on_exit=after_broadcaster,
+        )),
+        RegisterEventHandler(OnProcessExit(
+            target_action=diff_drive_controller,
+            on_exit=after_drive,
+        )),
         joint_state_broadcaster,
-        RegisterEventHandler(
-            OnProcessExit(
-                target_action=joint_state_broadcaster,
-                on_exit=[diff_drive_controller],
-            )
-        ),
     ])

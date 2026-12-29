@@ -14,22 +14,22 @@ ros2_ws/src/
 ├── line_follower_control/       # конфигурация и запуск контроллеров
 │   ├── config/controllers.yaml
 │   └── launch/controllers.launch.py
-├── line_follower_sim/           # мир, трассы и launch симуляции
+├── line_follower_sim/           # мир, трассы, launch и испытания симуляции
 │   ├── worlds/track.sdf
 │   ├── config/cases.json
 │   ├── scripts/track.py
 │   ├── scripts/make_track.py
+│   ├── scripts/run_tests.py
 │   └── launch/simulation.launch.py
 └── line_follower/               # управление роботом по линии
     ├── scripts/line_follower.py
-    ├── scripts/run_tests.py
     └── config/line_follower.yaml
 ```
 
 - `line_follower_description` — URDF-модель: `base_link`, два ведущих колеса, задняя опора, камера. Для колёсных суставов описаны интерфейсы `ros2_control` (команда скорости, обратная связь по положению и скорости).
 - `line_follower_control` — `joint_state_broadcaster` и `diff_drive_controller` (`wheel_separation: 0.16`, `wheel_radius: 0.032`), а также launch для их запуска.
-- `line_follower_sim` — мир Gazebo Harmonic, генератор трасс разной формы и ширины, launch-файл, который поднимает Gazebo, `robot_state_publisher`, мост ROS 2 ↔ Gazebo, спавн робота, контроллеры и узел следования.
-- `line_follower/scripts/line_follower.py` — узел следования по линии. Получает кадр камеры `/camera`, вычисляет команду и публикует `geometry_msgs/TwistStamped` в `/diff_drive_controller/cmd_vel`. Реальные скорости колёс задаёт `diff_drive_controller` через `ros2_control`.
+- `line_follower_sim` — мир Gazebo Harmonic, генератор трасс и скрипт испытаний `run_tests.py`. Launch-файл запускает Gazebo, `robot_state_publisher`, мост ROS 2 ↔ Gazebo, спавн робота, контроллеры и узел следования.
+- `line_follower/scripts/line_follower.py` — узел следования по линии. Получает кадры из `/camera`, вычисляет команду и публикует `geometry_msgs/TwistStamped` в `/diff_drive_controller/cmd_vel`. Целевые скорости колёс задаёт `diff_drive_controller` через `ros2_control`.
 
 ## Сборка и запуск в ROS 2
 
@@ -63,14 +63,14 @@ ros2 launch line_follower_sim simulation.launch.py headless:=false
 - `spawn_y` — начальное смещение робота от оси трассы, м;
 - `headless` — `true`/`false`.
 
-Испытания (все сцены из `line_follower_sim/config/cases.json`):
+Испытания (все сцены из `line_follower_sim/config/cases.json` или только выбранные):
 
 ```bash
 ros2 run line_follower_sim run_tests.py
 ros2 run line_follower_sim run_tests.py wave gap
 ```
 
-Результаты записываются в `results/results.csv`, туда же - журналы, сцены и записи заездов.
+По умолчанию новые данные пишутся в `test-results/` в текущем каталоге: сводка `results.csv`, журналы `.log`, миры `.sdf` и записи заездов `.npz`. Исходные измерения в `results/` остаются без изменений.
 
 ## Запуск через Docker
 
@@ -79,7 +79,16 @@ bash demo.sh          # все шесть испытаний
 bash demo.sh wave gap # выбранные испытания
 ```
 
-При первом запуске собирается образ `line-follower:jazzy`. Внутри образа уже собран workspace `/opt/line_follower_ws`.
+`demo.sh` при каждом запуске собирает образ `line-follower:jazzy` из текущей версии проекта. Docker повторно использует слои сборки, если их входные файлы не изменились. В образе собран workspace `/opt/line_follower_ws`, а результаты появляются в `test-results/` в корне репозитория.
+
+## Что показать на защите
+
+Для повторения двух показательных заездов запустите `bash demo.sh wave gap`:
+
+- `wave` — робот проходит S-образную трассу и останавливается у поперечной финишной метки (`finish`).
+- `gap` — робот останавливается у разрыва до финиша из-за потери линии (`lost`).
+
+В `Демонстрация.mp4` покажите первые два заезда: «S-образная трасса» и «Разрыв разметки». Видео совмещает кадры камеры робота и вид сверху с визуализацией траектории по одометрии Gazebo. Это не запись окна симулятора. В новых прогонах соответствующие кадры и координаты сохраняются в `test-results/wave.npz` и `test-results/gap.npz`.
 
 ## Как устроено управление
 
@@ -95,6 +104,8 @@ bash demo.sh wave gap # выбранные испытания
 
 ## Результаты испытаний
 
+В таблице приведены исходные измерения из `results/results.csv`, а не данные повторного прогона.
+
 | Трасса | Ширина линии, мм | Старт, мм | Время, с | Среднее отклонение, мм | Макс., мм | Потери | Итог |
 |---|---:|---:|---:|---:|---:|---:|---|
 | S-повороты | 40 | 0 | 11.56 | 1.10 | 2.85 | 0 | Финиш |
@@ -104,4 +115,4 @@ bash demo.sh wave gap # выбранные испытания
 | Перестроение | 45 | −40 | 9.64 | 2.85 | 40.0 | 0 | Финиш |
 | S-повороты | 55 | +50 | 11.68 | 3.52 | 50.0 | 0 | Финиш |
 
-Подробные результаты и выводы — в `Отчёт.pdf`, демонстрация — `Демонстрация.mp4`, презентация — `Презентация.pptx`.
+Подробные результаты и выводы — в `Отчёт.pdf`, презентация — `Презентация.pptx`.

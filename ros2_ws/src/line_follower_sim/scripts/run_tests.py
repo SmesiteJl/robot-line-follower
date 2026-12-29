@@ -23,7 +23,7 @@ SHARE = Path(get_package_share_directory('line_follower_sim'))
 sys.path.insert(0, str(SHARE / 'scripts'))
 from track import centerline, world  # noqa: E402
 
-RESULTS = Path(os.environ.get('RESULTS_DIR', Path.cwd() / 'results'))
+RESULTS = Path(os.environ.get('RESULTS_DIR', 'test-results')).resolve()
 
 
 def stamp(msg):
@@ -59,8 +59,6 @@ class Recorder(Node):
         data = json.loads(msg.data)
         t = data['t']
         if self.start_time is None:
-            if data['state'] != 'drive':
-                return
             self.start_time = t
         self.states.append((t, data['state'], data['v'], data['w'], data['error']))
         if self.stop_time is None and data['state'] in ('finish', 'lost'):
@@ -100,7 +98,10 @@ def save(case, node):
     duration = node.stop_time - start
     poses[:, 0] -= start
     commands[:, 0] -= start
-    moving = errors[poses[:, 0] <= duration]
+    # With no driving interval, measure alignment at the settled stationary pose.
+    moving = errors[-1:] if duration == 0 else errors[poses[:, 0] <= duration]
+    if not moving.size:
+        raise RuntimeError('Не поступила одометрия за время движения')
     np.savez_compressed(
         RESULTS / f'{name}.npz',
         frames=frames,
@@ -209,20 +210,26 @@ def main():
     if set(args.cases) - by_name.keys():
         parser.error('Доступные сцены: ' + ', '.join(by_name))
     RESULTS.mkdir(parents=True, exist_ok=True)
-    rclpy.init(args=[])
-    try:
-        rows = [trial(by_name[name], args.gui) for name in (args.cases or by_name)]
-    finally:
-        rclpy.try_shutdown()
-    with (RESULTS / 'results.csv').open('w', newline='') as output:
+    results_csv = RESULTS / 'results.csv'
+    passed = True
+    with results_csv.open('w', newline='') as output:
         writer = csv.writer(output)
         writer.writerow([
             'case', 'shape', 'width_mm', 'offset_mm', 'state', 'losses', 'time_s',
             'mean_mm', 'max_mm', 'end_x_m', 'end_y_m', 'passed',
         ])
-        writer.writerows(rows)
-    if not all(row[-1] for row in rows):
-        raise SystemExit('Есть отклонения от ожидаемого результата. См. results/results.csv')
+        output.flush()
+        rclpy.init(args=[])
+        try:
+            for name in (args.cases or by_name):
+                row = trial(by_name[name], args.gui)
+                writer.writerow(row)
+                output.flush()
+                passed = passed and bool(row[-1])
+        finally:
+            rclpy.try_shutdown()
+    if not passed:
+        raise SystemExit(f'Есть отклонения от ожидаемого результата. См. {results_csv}')
 
 
 if __name__ == '__main__':
